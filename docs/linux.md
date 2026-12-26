@@ -249,4 +249,7 @@ This removes `/boot/EFI/Linux/omarchy_linux-100w.efi` and restores the newest Li
   CPU + GPU load can exceed 135 W; a compatible 180 W adapter is recommended.
 - The VBIOS max operating temperature is 89 °C. Watch the unlabeled Acer EC external sensor
   (`acer` hwmon `temp3`) as well as GPU/CPU package temperatures during long loads.
-- Do not edit EC firmware to force adapter acceptance.
+- The EC was not modified. A separate ACTPFix investigation suggests the ANV15-52 may require a
+  runtime adapter-profile change at EC offset `0x6D` to use a 180 W adapter correctly. This is not
+  integrated or verified here; treat 180 W automatic detection as an open follow-up. Do not
+  modify or flash EC firmware based on this note.

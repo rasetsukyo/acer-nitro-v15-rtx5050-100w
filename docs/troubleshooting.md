@@ -86,7 +86,9 @@ The VBIOS DC limits were not changed. A 135 W Acer adapter may be insufficient f
 GPU load even if a GPU-only stress test holds the battery at `Full`. Use a compatible 180 W
 adapter and check `/sys/class/power_supply/BAT1/power_now` and battery status under load.
 
-Do not modify the EC firmware.
+Do not modify the EC firmware. A separate ACTPFix investigation suggests the ANV15-52 may need a
+runtime adapter-profile change at EC offset `0x6D` to use a 180 W adapter properly; that work is
+not integrated or verified in this repository.
 
 ## Secure Boot
 

@@ -113,7 +113,8 @@ override there, following the upstream loader's troubleshooting section.
   not necessarily a failed VBIOS load; check `verify`.
 - **Battery/DC limits remain stock.** This edit is intended for AC-powered use.
 - **135 W adapter.** A 180 W compatible adapter is recommended for sustained combined CPU + GPU
-  loads.
+  loads. A separate ACTPFix investigation suggests a possible EC adapter-profile change at offset
+  `0x6D` may be needed on this model for 180 W operation; it is not integrated or verified here.
 - **Driver dependence.** Future NVIDIA drivers may reject the registry override. Keep the
   loader's `unload` path and stock files available.
 - **No redistribution.** Do not upload Acer's stock VBIOS or ACPI tables to the repository.

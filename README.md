@@ -105,11 +105,14 @@ stock VBIOS dump and DSDT from your own laptop.
 - **Adapter.** Acer's stock adapter for this model is 135 W. A GPU-only 96 W load stayed on
   battery `Full`, but combined CPU + GPU load can exceed 135 W. A compatible 180 W adapter is
   recommended before relying on sustained 100 W under all loads.
+- **180 W adapter / EC follow-up.** The EC was not modified. A separate ACTPFix investigation
+  suggests the ANV15-52 may need a runtime adapter-profile change at EC offset `0x6D` to use a
+  180 W adapter properly. That work is not integrated or verified in this repository, so treat
+  180 W adapter behavior as an open follow-up rather than automatic detection. Do not blindly
+  modify or flash EC firmware.
 - **Thermals.** The VBIOS max operating temperature is 89 °C. On the test machine a 100 W
   synthetic load reached ~85 °C and Cyberpunk stayed near 74 °C. Clean fans and consider PTM7950
   plus putty on the VRM/VRAM if you run sustained loads.
-- **EC firmware is untouched.** Do not try to edit the laptop's embedded controller to
-  "accept" a 180 W adapter; use a compatible adapter and let the EC detect it.
 - **Driver dependence.** Both loaders rely on NVIDIA driver behavior. A future driver may reject
   the override; if it does, the card falls back to its stock VBIOS. Keep the stock boot entry.
 - **No `nvidia-smi -pl`.** On this laptop the runtime power-limit unlock field stays 0; the

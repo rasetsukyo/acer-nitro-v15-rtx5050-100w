@@ -17,6 +17,23 @@ KVER="${1:-}"
 log() { printf '[vbios-100w] %s\n' "$*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
 
+# Resolve and validate the build directory before any recursive delete. This script
+# runs as root, and VBIOS_100W_WORK can be overridden by the caller.
+[[ -n "$WORK" ]] || die "VBIOS_100W_WORK is empty"
+[[ "$WORK" == /* ]] || die "VBIOS_100W_WORK must be an absolute path: $WORK"
+WORK="$(realpath -m -- "$WORK")" || die "cannot resolve VBIOS_100W_WORK"
+case "$WORK" in
+  /|/bin|/boot|/dev|/etc|/home|/lib|/lib64|/opt|/proc|/root|/run|/sbin|/srv|/sys|/tmp|/usr|/var)
+    die "refusing protected build directory: $WORK" ;;
+esac
+if (( $(awk -F/ '{print NF-1}' <<<"$WORK") < 2 )); then
+  die "refusing too-shallow build directory: $WORK"
+fi
+WORK_MARKER="$WORK/.vbios-100w-workdir"
+if [[ "$WORK" != "/var/lib/vbios-100w" && -d "$WORK" && -n "$(ls -A -- "$WORK" 2>/dev/null)" && ! -e "$WORK_MARKER" ]]; then
+  die "refusing to delete non-empty custom work directory without marker: $WORK (remove it manually or use the default /var/lib/vbios-100w)"
+fi
+
 # Pick the kernel to build for (passed by the hook or newest installed).
 if [[ -z "$KVER" ]]; then
   KVER="$(for k in /usr/lib/modules/*/; do
@@ -44,8 +61,10 @@ SRC="/usr/src/nvidia-$DRV"
 [[ -x "$(command -v depmod)" ]] || die "depmod not found"
 
 log "kernel=$KVER driver=$DRV"
-rm -rf "$WORK"
-mkdir -p "$WORK"
+log "workdir=$WORK"
+rm -rf -- "$WORK"
+mkdir -p -- "$WORK"
+: > "$WORK_MARKER"
 
 # 1. Prepare the NVIDIA source with the VBIOS-override patch.
 log "preparing NVIDIA $DRV source"
@@ -79,7 +98,7 @@ done
 
 # 4. Stage a private module tree: stock NVIDIA modules removed, patched ones added.
 log "staging module tree"
-rm -rf "$WORK/modroot" "$WORK/hooks" "$WORK/files" "$WORK/override-initramfs.img"
+rm -rf -- "$WORK/modroot" "$WORK/hooks" "$WORK/files" "$WORK/override-initramfs.img"
 mkdir -p "$WORK/modroot/lib/modules"
 cp -a "/lib/modules/$KVER" "$WORK/modroot/lib/modules/"
 find "$WORK/modroot/lib/modules/$KVER" -type f -name 'nvidia*.ko*' -delete
