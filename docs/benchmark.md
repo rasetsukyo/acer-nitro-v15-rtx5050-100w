@@ -33,8 +33,9 @@ both entries and compare.
 4. Compare the two summaries and the CSV data. Note whether the 135 W adapter held the battery
    at `Full` or the battery drained during combined CPU + GPU load.
 
-The sampler records GPU power/temp/utilisation/clocks, CPU package temperature (if coretemp is
-available), Acer fan/external sensors (if present), and AC/battery state.
+The sampler records GPU power/temp/utilisation/clocks and throttle flags, CPU package temperature
+(if coretemp is available), Acer fan/external sensors (if present), and AC/battery status,
+percentage and `power_now` (if exposed by the battery driver).
 
 ## Results template
 

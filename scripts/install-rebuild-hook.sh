@@ -35,9 +35,10 @@ fi
 install -d -m 0755 "$LIB"
 install -m 0644 "$PAYLOAD_SRC" "$LIB/payload.bin"
 install -m 0644 "$DSDT_SRC" "$LIB/dsdt-npcf.aml"
-rm -rf "$LIB/vix-loader"
-cp -a "$LOADER_SRC" "$LIB/vix-loader"
-rm -rf "$LIB/vix-loader/.git"
+rm -rf -- "$LIB/vix-loader"
+mkdir -p -- "$LIB/vix-loader"
+# Export only the reviewed commit; ignored/untracked files cannot leak into root-run code.
+git -C "$LOADER_SRC" archive "$VIX_COMMIT" | tar -x -C "$LIB/vix-loader"
 chmod 0755 "$LIB/vix-loader/nvbios"
 
 install -m 0755 "$REBUILD_SRC" /usr/local/bin/vbios-100w-rebuild

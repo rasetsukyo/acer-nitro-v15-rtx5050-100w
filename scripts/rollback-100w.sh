@@ -13,8 +13,8 @@ for arg in "$@"; do
   esac
 done
 
-DST="/boot/EFI/Linux/omarchy_linux-100w.efi"
-CONF="/boot/limine.conf"
+DST="${VBIOS_100W_UKI:-/boot/EFI/Linux/omarchy_linux-100w.efi}"
+CONF="${VBIOS_100W_LIMINE_CONF:-/boot/limine.conf}"
 [[ -f "$CONF" ]] || { echo "missing $CONF" >&2; exit 1; }
 
 BK="$CONF.pre-rollback-$(date +%Y%m%d-%H%M%S)"
