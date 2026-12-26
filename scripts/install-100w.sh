@@ -22,14 +22,19 @@ if [[ "$SRC" != "$DST" ]]; then
   install -D -m 0644 "$SRC" "$DST"
 fi
 
-BK="$CONF.pre-vbios100-$(date +%Y%m%d-%H%M%S)"
-cp -a "$CONF" "$BK"
+BK=""
 if ! grep -q 'RTX 5050 100W VBIOS override' "$CONF"; then
+  BK="$CONF.pre-vbios100-$(date +%Y%m%d-%H%M%S)"
+  cp -a "$CONF" "$BK"
   printf '\n# Manual entry for the 100 W VBIOS override (stock entry remains untouched)\n/Arch Linux (RTX 5050 100W VBIOS override)\n    comment: Manual VBIOS override entry - stock entry remains default\n    protocol: efi\n    path: boot():/EFI/Linux/omarchy_linux-100w.efi\n' >> "$CONF"
 fi
 sync
 echo "Installed/kept $DST"
-echo "limine.conf backup: $BK"
+if [[ -n "$BK" ]]; then
+  echo "limine.conf backup: $BK"
+else
+  echo "limine.conf already contains the override stanza; no backup needed"
+fi
 if ! grep -qE '^timeout: *([5-9]|[1-9][0-9]+)' "$CONF"; then
   echo "WARNING: Limine timeout looks short. Run:"
   echo "  sudo sed -i 's/^timeout: .*/timeout: 10/' $CONF"

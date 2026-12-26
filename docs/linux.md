@@ -124,9 +124,13 @@ Clone the loader into the `assets` directory expected by the scripts:
 
 ```bash
 git clone https://github.com/Panchovix/nvidia-linux-vbios-vix-loader assets/vix-loader
+git -C assets/vix-loader checkout fc549fef3aacc57478f1e9740f4457a521b0f51c
 ```
 
-The scripts call `assets/vix-loader/nvbios`. Check the checkout works:
+The scripts call `assets/vix-loader/nvbios`. The install helper verifies that the checkout is at
+the reviewed commit above before copying it to `/usr/local/lib/vbios-100w`, because the pacman
+hook later runs that code as root. To update later, review a newer upstream commit and pass its
+hash through `VBIOS_100W_VIX_COMMIT`. Check the checkout works:
 
 ```bash
 python3 assets/vix-loader/nvbios --version
@@ -232,6 +236,14 @@ new kernel normally.
 
 If the build fails, boot the stock entry. Update the upstream vix-loader and repeat the build.
 
+### Optional local NVIDIA module patches
+
+The rebuild script can apply extra patches to the NVIDIA open-module source after the VBIOS
+loader patch. It auto-detects `/usr/local/share/nvidia-prh-patch/*.patch` when that directory
+exists, or uses the directory given in `VBIOS_100W_PRH_PATCH_DIR`. Set
+`VBIOS_100W_PRH_PATCH_DIR=none` to disable this step. These patches are local additions, not part
+of the upstream loader; if one fails to apply the build stops without replacing the existing UKI.
+
 ## 10. Roll back
 
 Boot the normal stock entry and/or run:
@@ -240,7 +252,9 @@ Boot the normal stock entry and/or run:
 sudo ./scripts/rollback-100w.sh
 ```
 
-This removes `/boot/EFI/Linux/omarchy_linux-100w.efi` and restores the newest Limine backup.
+This removes `/boot/EFI/Linux/omarchy_linux-100w.efi` and deletes only the manual override stanza
+from `/boot/limine.conf`. It leaves later Limine config changes and the stock entry intact, and
+saves a pre-rollback copy of `limine.conf` without restoring it automatically.
 
 ## Adapter, thermals and AC-only notes
 

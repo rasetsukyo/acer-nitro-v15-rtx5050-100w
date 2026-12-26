@@ -50,17 +50,18 @@ If it fails, boot the normal stock entry and keep using 75 W.
 
 1. Boot the stock entry (the normal Arch entry is untouched).
 2. Use the Limine menu; the stock entry should still be the default.
-3. Restore `/boot/limine.conf` from the latest backup:
+3. If you need to remove the custom entry without restoring an old config, use the rollback
+   script. It edits only the override stanza:
+
+   ```bash
+   sudo ./scripts/rollback-100w.sh
+   ```
+
+4. For manual emergency recovery from an older pre-install backup:
 
    ```bash
    sudo ls -lt /boot/limine.conf.pre-vbios100-* | head
    sudo cp -a /boot/limine.conf.pre-vbios100-YYYYMMDD-HHMMSS /boot/limine.conf
-   ```
-
-4. Remove the override UKI if desired:
-
-   ```bash
-   sudo ./scripts/rollback-100w.sh
    ```
 
 ## The pacman hook build fails after an update

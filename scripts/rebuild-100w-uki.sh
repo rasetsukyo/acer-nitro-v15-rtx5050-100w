@@ -3,15 +3,23 @@
 # Safe to run as root (pacman hook) or as a normal user (with VBIOS_100W_* overrides).
 #
 # Env overrides (mainly for testing):
-#   VBIOS_100W_WORK    build directory            (default /var/lib/vbios-100w)
-#   VBIOS_100W_ASSETS  payload/DSDT/vix-loader    (default /usr/local/lib/vbios-100w)
-#   VBIOS_100W_OUT     final UKI path             (default /boot/EFI/Linux/omarchy_linux-100w.efi)
+#   VBIOS_100W_WORK           build directory            (default /var/lib/vbios-100w)
+#   VBIOS_100W_ASSETS         payload/DSDT/vix-loader    (default /usr/local/lib/vbios-100w)
+#   VBIOS_100W_OUT            final UKI path             (default /boot/EFI/Linux/omarchy_linux-100w.efi)
+#   VBIOS_100W_PRH_PATCH_DIR  optional local NVIDIA open-module patch directory
+#                             (auto: /usr/local/share/nvidia-prh-patch if present; "none" disables)
 # Arg 1: kernel version to build for (default: newest installed kernel in /usr/lib/modules).
 set -euo pipefail
 
 WORK="${VBIOS_100W_WORK:-/var/lib/vbios-100w}"
 ASSETS="${VBIOS_100W_ASSETS:-/usr/local/lib/vbios-100w}"
 OUT="${VBIOS_100W_OUT:-/boot/EFI/Linux/omarchy_linux-100w.efi}"
+PRH_DIR="${VBIOS_100W_PRH_PATCH_DIR:-}"
+if [[ "$PRH_DIR" == "none" ]]; then
+  PRH_DIR=""
+elif [[ -z "$PRH_DIR" && -d /usr/local/share/nvidia-prh-patch ]]; then
+  PRH_DIR=/usr/local/share/nvidia-prh-patch
+fi
 KVER="${1:-}"
 
 log() { printf '[vbios-100w] %s\n' "$*" >&2; }
@@ -70,18 +78,26 @@ mkdir -p -- "$WORK"
 log "preparing NVIDIA $DRV source"
 python3 "$ASSETS/vix-loader/nvbios" driver prepare --source "$SRC" --destination "$WORK/nvidia-vix-src" >/dev/null
 
-# 2. Apply the local PRH patches on top (if their patch files exist).
-for p in /usr/local/share/nvidia-prh-patch/*.patch; do
-  [[ -e "$p" ]] || continue
-  if patch -p1 --dry-run -d "$WORK/nvidia-vix-src" < "$p" >/dev/null 2>&1; then
-    patch -p1 -d "$WORK/nvidia-vix-src" < "$p" >/dev/null
-    log "applied $(basename "$p")"
-  elif patch -p1 -R --dry-run -d "$WORK/nvidia-vix-src" < "$p" >/dev/null 2>&1; then
-    log "already applied $(basename "$p")"
-  else
-    die "PRH patch does not apply: $p"
-  fi
-done
+# 2. Apply optional local NVIDIA open-module patches on top.
+# These are not part of the upstream loader. They are auto-detected only when
+# /usr/local/share/nvidia-prh-patch exists, or can be explicitly configured with
+# VBIOS_100W_PRH_PATCH_DIR; set it to "none" to disable this step.
+if [[ -n "$PRH_DIR" ]]; then
+  log "local NVIDIA patch directory: $PRH_DIR"
+  for p in "$PRH_DIR"/*.patch; do
+    [[ -e "$p" ]] || continue
+    if patch -p1 --dry-run -d "$WORK/nvidia-vix-src" < "$p" >/dev/null 2>&1; then
+      patch -p1 -d "$WORK/nvidia-vix-src" < "$p" >/dev/null
+      log "applied $(basename "$p")"
+    elif patch -p1 -R --dry-run -d "$WORK/nvidia-vix-src" < "$p" >/dev/null 2>&1; then
+      log "already applied $(basename "$p")"
+    else
+      die "local NVIDIA patch does not apply: $p"
+    fi
+  done
+else
+  log "no local NVIDIA patch directory configured"
+fi
 
 # 3. Build the four kernel modules for KVER.
 log "building modules for $KVER"

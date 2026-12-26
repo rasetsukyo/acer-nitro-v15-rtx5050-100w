@@ -76,7 +76,7 @@ stock VBIOS dump and DSDT from your own laptop.
 2. Put your own generated files in `assets/`:
    - `assets/payload.bin` — normalized edited VBIOS chain
    - `assets/dsdt-npcf.aml` — patched 100 W DSDT
-   - `assets/vix-loader/` — clone of the upstream Linux loader
+   - `assets/vix-loader/` — pinned clone of the upstream Linux loader (`fc549fe`)
 3. Install the rebuild helper and automatic pacman hook:
    ```bash
    sudo ./scripts/install-rebuild-hook.sh
