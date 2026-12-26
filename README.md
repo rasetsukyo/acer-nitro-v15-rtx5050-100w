@@ -52,20 +52,20 @@ in the override UKI; the stock firmware and stock boot entry keep the 80 W table
 - Kernel log shows the loader line `NVRM: vbios_override: GPU 0000:01:00 selected: ...` and
   `ACPI: Table Upgrade: override [DSDT-ACRSYS-ACRPRDCT]`.
 
-A 30-second Cyberpunk 2077 sample is summarized in the original r/AcerNitro post and in the
-`docs/linux.md` validation notes.
+A 30-second Cyberpunk 2077 sample is summarized in the [original r/AcerNitro post](https://www.reddit.com/r/AcerNitro/comments/1yry5dh/unlocked_acer_nitro_v_15_rtx_5050_from_75w_to/)
+and in the [Linux docs](docs/linux.md) validation notes.
 
 ## Repository contents
 
 | Path | Purpose |
 |---|---|
-| `docs/linux.md` | Full Arch/Limine setup: VBIOS extraction/edit, DSDT edit, UKI build, install, rebuild hook, rollback |
-| `docs/windows.md` | Windows 10/11 path using the upstream Windows VBIOS Vix Loader (VBIOS-only, untested by the author) |
-| `docs/vbios-edit.md` | Exact VBIOS fields and verification details |
-| `docs/dsdt-patch.md` | How the Acer DSDT `NPCF.ACBT` patch was made |
-| `docs/troubleshooting.md` | Recovery, GSP rejection, Limine, driver updates |
-| `scripts/` | Arch/Limine helper scripts, including automatic rebuild on kernel/NVIDIA updates |
-| `assets/` | Placeholder directory for user-supplied files (never committed) |
+| [docs/linux.md](docs/linux.md) | Full Arch/Limine setup: VBIOS extraction/edit, DSDT edit, UKI build, install, rebuild hook, rollback |
+| [docs/windows.md](docs/windows.md) | Windows 10/11 path using the upstream Windows VBIOS Vix Loader (VBIOS-only, untested by the author) |
+| [docs/vbios-edit.md](docs/vbios-edit.md) | Exact VBIOS fields and verification details |
+| [docs/dsdt-patch.md](docs/dsdt-patch.md) | How the Acer DSDT `NPCF.ACBT` patch was made |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Recovery, GSP rejection, Limine, driver updates |
+| [scripts/](scripts/) | Arch/Limine helper scripts, including automatic rebuild on kernel/NVIDIA updates |
+| [assets/](assets/) | Placeholder directory for user-supplied files (never committed) |
 
 **No Acer VBIOS or ACPI firmware is included in this repository.** You must provide your own
 stock VBIOS dump and DSDT from your own laptop.
