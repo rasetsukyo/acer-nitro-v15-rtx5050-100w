@@ -30,8 +30,8 @@ if (( $(awk -F/ '{print NF-1}' <<<"$WORK") < 2 )); then
   die "refusing too-shallow build directory: $WORK"
 fi
 WORK_MARKER="$WORK/.vbios-100w-workdir"
-if [[ "$WORK" != "/var/lib/vbios-100w" && -d "$WORK" && -n "$(ls -A -- "$WORK" 2>/dev/null)" && ! -e "$WORK_MARKER" ]]; then
-  die "refusing to delete non-empty custom work directory without marker: $WORK (remove it manually or use the default /var/lib/vbios-100w)"
+if [[ "$WORK" != "/var/lib/vbios-100w" && -d "$WORK" && ! -e "$WORK_MARKER" ]]; then
+  die "refusing to delete existing custom work directory without marker: $WORK (remove it manually or use the default /var/lib/vbios-100w)"
 fi
 
 # Pick the kernel to build for (passed by the hook or newest installed).

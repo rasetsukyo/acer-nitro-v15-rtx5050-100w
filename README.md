@@ -20,7 +20,7 @@ family, plus a separately patched ACPI DSDT so the platform power budget (`NPCF.
 | Laptop | Acer Nitro V 15 ANV15-52-574M (`Sportage_RTH`, ACRSYS/ACRPRDCT) |
 | dGPU | NVIDIA GeForce RTX 5050 Laptop GPU (`10de:2d98`, GB207M, 8 GB) |
 | Stock VBIOS | `98.07.29.00.7E` |
-| OS | Arch Linux / Omarchy, kernel `7.3.6-arch1-2` |
+| OS | Arch Linux, kernel `7.3.6-arch1-2` |
 | NVIDIA driver | `nvidia-open-dkms 620.73.04` (open kernel modules) |
 | Boot | Limine 12.11.3, UKI + manual override stanza |
 | Secure Boot | Off (the override UKI is unsigned) |

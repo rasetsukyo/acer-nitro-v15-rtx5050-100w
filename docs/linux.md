@@ -1,4 +1,4 @@
-# Linux setup — Arch/Omarchy + Limine
+# Linux setup — Arch Linux + Limine
 
 This is the path actually tested on the Acer Nitro V 15 ANV15-52. It builds a **second UKI**
 containing patched NVIDIA open modules, the edited VBIOS payload, and the 100 W DSDT. The stock
@@ -10,7 +10,7 @@ boot-image tooling.
 
 ## 0. Requirements
 
-- Arch Linux or an Arch derivative (Omarchy was used on the test machine)
+- Arch Linux (the tested setup)
 - `nvidia-open-dkms` with open kernel modules, matching installed kernel headers
 - `mkinitcpio`, `ukify`, `depmod`, `python3`, `git`, `patch`, `make`
 - `acpica` for `iasl`
@@ -161,9 +161,9 @@ The script builds in `/var/lib/vbios-100w/` and atomically installs:
 /boot/EFI/Linux/omarchy_linux-100w.efi
 ```
 
-That default path assumes an Omarchy-style layout. For another layout, edit the `OUT` default in
-`/usr/local/bin/vbios-100w-rebuild` or set `VBIOS_100W_OUT` (the pacman hook does not pass custom
-environment variables).
+That default path matches the test machine's UKI layout. For another layout, edit the `OUT`
+default in `/usr/local/bin/vbios-100w-rebuild` or set `VBIOS_100W_OUT` (the pacman hook does
+not pass custom environment variables).
 
 ## 6. Build the first override UKI
 
@@ -193,8 +193,8 @@ The script:
 - appends a separate manual stanza for `omarchy_linux-100w.efi`
 - leaves the stock entry and stock UKI untouched
 
-Check the Limine timeout. Omarchy ships with a 1-second menu timeout, which makes the menu
-effectively invisible:
+Check the Limine timeout. The test machine's Limine config had a 1-second menu timeout, which
+makes the menu effectively invisible:
 
 ```bash
 sudo sed -i 's/^timeout: .*/timeout: 10/' /boot/limine.conf

@@ -2,7 +2,7 @@
 
 ## The Limine menu disappears too fast
 
-Omarchy ships `/boot/limine.conf` with a 1-second timeout. Set it to 10 seconds:
+The test machine's `/boot/limine.conf` had a 1-second timeout. Set it to 10 seconds:
 
 ```bash
 sudo sed -i 's/^timeout: .*/timeout: 10/' /boot/limine.conf
@@ -48,7 +48,7 @@ If it fails, boot the normal stock entry and keep using 75 W.
 
 ## The override UKI does not boot
 
-1. Boot the stock entry (the normal Arch/Omarchy entry is untouched).
+1. Boot the stock entry (the normal Arch entry is untouched).
 2. Use the Limine menu; the stock entry should still be the default.
 3. Restore `/boot/limine.conf` from the latest backup:
 
