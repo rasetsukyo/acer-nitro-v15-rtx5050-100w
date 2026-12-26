@@ -64,7 +64,8 @@ and in the [Linux docs](docs/linux.md) validation notes.
 | [docs/vbios-edit.md](docs/vbios-edit.md) | Exact VBIOS fields and verification details |
 | [docs/dsdt-patch.md](docs/dsdt-patch.md) | How the Acer DSDT `NPCF.ACBT` patch was made |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Recovery, GSP rejection, Limine, driver updates |
-| [scripts/](scripts/) | Arch/Limine helper scripts, including automatic rebuild on kernel/NVIDIA updates |
+| [docs/benchmark.md](docs/benchmark.md) | Stock vs 100 W benchmark procedure and results template |
+| [scripts/](scripts/) | Arch/Limine helper scripts, including automatic rebuild on kernel/NVIDIA updates and a telemetry sampler |
 | [assets/](assets/) | Placeholder directory for user-supplied files (never committed) |
 
 **No Acer VBIOS or ACPI firmware is included in this repository.** You must provide your own
@@ -97,6 +98,8 @@ stock VBIOS dump and DSDT from your own laptop.
    ```bash
    sudo ./scripts/rollback-100w.sh
    ```
+   Rollback removes the override UKI, its Limine stanza, the pacman hook, the rebuild helper,
+   and the installed assets. Add `--keep-helper` if you want to keep the rebuild setup.
 
 ## Important limitations
 

@@ -252,9 +252,11 @@ Boot the normal stock entry and/or run:
 sudo ./scripts/rollback-100w.sh
 ```
 
-This removes `/boot/EFI/Linux/omarchy_linux-100w.efi` and deletes only the manual override stanza
-from `/boot/limine.conf`. It leaves later Limine config changes and the stock entry intact, and
-saves a pre-rollback copy of `limine.conf` without restoring it automatically.
+This removes `/boot/EFI/Linux/omarchy_linux-100w.efi`, deletes only the manual override stanza
+from `/boot/limine.conf`, and uninstalls the pacman hook, rebuild helper, installed assets and
+build directory. It leaves later Limine config changes and the stock entry intact, and saves a
+pre-rollback copy of `limine.conf` without restoring it automatically. Use
+`sudo ./scripts/rollback-100w.sh --keep-helper` if you want to keep the rebuild setup installed.
 
 ## Adapter, thermals and AC-only notes
 

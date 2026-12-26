@@ -4,6 +4,7 @@
 # or write to GPU flash.
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo $0" >&2; exit 1; }
+install -d -m 0755 /etc/pacman.d/hooks
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
@@ -24,6 +25,10 @@ ACTUAL_COMMIT="$(git -C "$LOADER_SRC" rev-parse HEAD 2>/dev/null || true)"
 if [[ "$ACTUAL_COMMIT" != "$VIX_COMMIT" ]]; then
   echo "vix-loader commit mismatch: got $ACTUAL_COMMIT, expected $VIX_COMMIT" >&2
   echo "Checkout the reviewed commit or set VBIOS_100W_VIX_COMMIT to a reviewed hash." >&2
+  exit 1
+fi
+if [[ -n "$(git -C "$LOADER_SRC" status --porcelain 2>/dev/null)" ]]; then
+  echo "vix-loader has local changes or untracked files; refusing to copy it as root code" >&2
   exit 1
 fi
 
