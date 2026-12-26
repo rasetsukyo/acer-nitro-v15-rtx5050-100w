@@ -1,0 +1,11 @@
+assets/*
+!assets/README.md
+
+# generated/local output
+*.efi
+*.aml
+*.rom
+*.bin
+*.log
+__pycache__/
+.DS_Store
